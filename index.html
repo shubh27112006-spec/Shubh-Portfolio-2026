@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shubh Saxena, interaction designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+:root{--glass:#ffffffb8;--card:#fff;--ink:#1c1a33;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--glass:#1d1b35c4;--card:#27244a;--ink:#f1efff;color-scheme:dark}}
+:root[data-theme=dark]{--glass:#1d1b35c4;--card:#27244a;--ink:#f1efff;color-scheme:dark}
+html,body{height:100%;overflow:hidden}body{font:400 15px/1.55 -apple-system,Figtree,system-ui,sans-serif;color:var(--ink);background:#3b3f9e}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer}:focus-visible{outline:3px solid #8b7bff;outline-offset:2px}
+.glass{background:var(--glass);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6)}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;gap:6px;align-items:center;padding:3px 12px;font-weight:600}.bar button{padding:2px 10px;border-radius:6px}.bar button:hover{background:#8884}.bar time{margin-left:auto}
+.icons{position:fixed;top:48px;right:14px;display:grid;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:16px}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;width:84px;color:#fff;font-weight:600;font-size:12px;text-shadow:0 1px 6px #000a;transition:transform .15s}
+.app:active{transform:scale(.88)}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:15px;font-size:30px;text-shadow:none;background:linear-gradient(145deg,var(--a),var(--b));box-shadow:0 8px 18px #0005,inset 0 1px 0 #fff6;overflow:hidden}.ic img{width:100%;height:100%;object-fit:cover}
+.hello{position:fixed;left:5vw;top:20vh;color:#fff;pointer-events:none;text-shadow:0 2px 20px #0006}.hello h1{font:800 clamp(2.6rem,7vw,6rem)/1 "Bricolage Grotesque",system-ui}
+.dock{position:fixed;bottom:10px;left:50%;translate:-50%;z-index:40;display:flex;align-items:flex-end;gap:8px;padding:8px 12px;border-radius:24px}.dock .app{width:auto}.dock .app span:last-child{display:none}.dock .ic{width:var(--s,52px);height:var(--s,52px);transition:width .1s,height .1s}.dock .on::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.win{position:fixed;z-index:10;display:flex;flex-direction:column;width:min(780px,92vw);height:min(600px,76vh);min-width:300px;min-height:220px;resize:both;overflow:hidden;border-radius:14px;box-shadow:0 30px 70px #0008;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:scale(.6) translateY(120px)}}.win.min{display:none}.win.max{inset:32px 0 92px!important;width:auto!important;height:auto!important}
+.head{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:grab;touch-action:none;user-select:none;font-weight:600}.head button{width:14px;height:14px;border-radius:50%;background:var(--c)}.head span{flex:1;text-align:center;margin-right:58px}
+.body{flex:1;overflow:auto;padding:18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.tile{padding:8px;border-radius:16px;background:var(--card);box-shadow:0 4px 14px #0002;text-align:left;font-weight:600;transition:transform .2s}.tile:hover{transform:translateY(-6px) scale(1.04)}.tile img,.tile video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.view img,.view video{display:block;margin:auto;max-width:100%;max-height:calc(100% - 52px);border-radius:10px}.view{height:100%;display:flex;flex-direction:column;justify-content:center;gap:10px;touch-action:pan-y}
+.ctl{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}.btn{padding:8px 18px;border-radius:20px;background:linear-gradient(120deg,#3b3f9e,#8a3f9c,#b8456f);color:#fff;font-weight:600;text-decoration:none}
+.body p{margin-bottom:12px}.body>img{max-width:100%;border-radius:14px;margin-bottom:12px;display:block}.me{max-height:260px;margin-inline:auto}
+.card{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.cc{position:fixed;top:34px;right:10px;z-index:55;width:240px;padding:14px;border-radius:20px;display:grid;gap:10px}.dots{display:flex;gap:12px}.dots button{width:40px;height:40px;border-radius:50%}
+.find{margin:14vh auto auto;width:min(92vw,520px);border:0;border-radius:18px;padding:12px;color:var(--ink)}.find::backdrop{background:#0004}.find input{width:100%;border:0;background:none;font-size:20px;padding:8px}.find button.row{display:block;width:100%;text-align:left;padding:8px;border-radius:8px}.find .row:hover,.find .row:focus{background:#8b7bff55}
+.toast{position:fixed;top:40px;right:12px;z-index:45;max-width:300px;padding:12px 16px;border-radius:18px;text-align:left;animation:in .5s}@keyframes in{from{transform:translateX(120%)}}
+.lock{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:100%;padding:7vh 0 24px;color:#fff;background:#0003;backdrop-filter:blur(8px);transition:transform .6s cubic-bezier(.7,0,.2,1);touch-action:none}.lock.off{transform:translateY(-105%)}.lock strong{display:block;font-size:clamp(4rem,15vw,8rem);line-height:1}.lock img{max-height:42vh;max-width:90%;object-fit:contain}
+.home{display:none}
+@media(max-width:760px),(max-height:500px){body:has(.win:not(.min)) .dock{display:none}.toast{left:12px}.bar .menu{display:none}.hello{left:0;right:0;top:44px;text-align:center}.hello h1{font-size:2.4rem}
+.icons{top:150px;left:8px;right:8px;grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-template-rows:none;justify-items:center}.app{width:76px}
+.dock{width:calc(100% - 20px);justify-content:space-around;border-radius:32px}.dock .ic{width:54px;height:54px}
+.win{inset:30px 0 0!important;width:auto!important;height:auto!important;border-radius:28px 28px 0 0;resize:none;padding-bottom:30px}.head button{display:none}.head span{margin:0}
+.home{display:block;position:absolute;bottom:4px;left:50%;translate:-50%;width:160px;height:24px}.home::after{content:"";display:block;height:5px;border-radius:5px;background:var(--ink)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}html,body{height:100dvh}.view img,.view video{flex:0 1 auto;min-height:0;max-height:100%}.ctl{flex-shrink:0}
+@media(max-width:760px),(max-height:500px){.bar{padding-top:max(3px,env(safe-area-inset-top))}
+.win{inset:calc(30px + env(safe-area-inset-top)) 0 0!important;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.dock{bottom:max(10px,env(safe-area-inset-bottom))}.toast{top:auto;bottom:104px;right:12px;max-width:none}.body{padding:12px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.icons{bottom:104px;overflow:auto;align-content:start}}
+@media(max-height:500px){.hello{display:none}.icons{top:44px;grid-template-columns:repeat(7,1fr)}.lock{padding:36px 0 8px}.lock img{max-height:34vh}.lock strong{font-size:3rem}}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.skill{text-align:center;margin:0}.skill i{display:block;font-size:44px;font-style:normal;filter:grayscale(1) brightness(1.15) contrast(1.2)}.skill p{margin:6px 0 0}
+.skill figure{margin-top:10px}.skill img{width:100%;border-radius:10px;display:block}.skill figcaption{font-size:12px;opacity:.75;margin-top:4px}
+@media(max-height:500px){.icons{grid-template-columns:repeat(8,1fr)}}
+@media(max-width:760px),(max-height:500px){
+.head{position:relative;min-height:52px;cursor:default}.head span{margin:0}
+.head button{display:none}.head button[title=Close]{display:grid;place-items:center;position:absolute;right:12px;top:8px;width:36px;height:36px;border-radius:50%;background:#ff5f57}
+.head button[title=Close]::after{content:"✕";color:#fff;font:700 18px/1 system-ui}}
+</style>
+</head><body><canvas aria-hidden="true"></canvas>
+<div class="hello"><h1>Hi, I’m Shubh.</h1><p>Interaction, graphic and motion designer, and digital artist. Open an app.</p></div>
+<header class="bar glass"><button data-open="about">About Me</button><button class="menu" data-open="work">Work</button><button class="menu" data-open="book">Book</button><button class="menu" data-open="contact">Contact</button><time></time><button id="search" aria-label="Search">🔍</button><button id="ccb" aria-label="Control centre">🎛️</button></header>
+<div class="cc glass" hidden><b>Wallpaper</b><div class="dots"><button data-c="0" aria-label="Indigo" style="background:linear-gradient(135deg,#4650c8,#d65bb0)"></button><button data-c="1" aria-label="Sunset" style="background:linear-gradient(135deg,#c84b3c,#f2b13c)"></button><button data-c="2" aria-label="Lagoon" style="background:linear-gradient(135deg,#2f7a68,#4aa8e0)"></button></div><button class="btn" id="theme">Light or dark</button><button class="btn" id="lockb">Lock screen</button></div>
+<main class="icons"></main><nav class="dock glass"></nav>
+<dialog class="find glass"><input placeholder="Search apps and projects" aria-label="Search"><div></div></dialog>
+<button class="lock"><span><time></time><strong></strong></span><img src="a/me.webp" alt="Shubh Saxena"><span>Click or swipe up to unlock</span></button><script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const el=(t,o={},...k)=>{const e=Object.assign(document.createElement(t),o);e.append(...k);return e};
+const seq=(p,n)=>Array.from({length:n},(_,i)=>p+(i+1)+'.jpg');
+const projects=[['Reuse Flex','UI/UX',seq('deck',16),'https://reuseflex.vercel.app/'],['Brand motion','Motion',['reuse.mp4']],['Janmashtami ad','Motion',['janm.mp4']],['Yin and yang','Posters',['yin1.jpg']],['Mars poster','Posters',['mars.jpg']],['Cosmopolitan redesign','Magazine',seq('sindhu',3)],['Rolex redesign','Magazine',seq('rolex',3)]];
+function viewer(name,m,url){let i=0;const stage=el('div',{className:'view'});
+ const draw=()=>{const f='a/'+m[i],media=m[i].endsWith('mp4')?el('video',{src:f,controls:true,autoplay:true,playsInline:true,loop:true}):el('img',{src:f,alt:name+' '+(i+1),draggable:false});
+  const c=el('div',{className:'ctl'});if(m.length>1)c.append(el('button',{className:'btn',textContent:'Previous',onclick:()=>go(-1)}),`${i+1} of ${m.length}`,el('button',{className:'btn',textContent:'Next',onclick:()=>go(1)}));
+  if(url)c.append(el('a',{className:'btn',href:url,target:'_blank',rel:'noopener',textContent:'Open live site'}));stage.replaceChildren(media,c)};
+ const go=d=>{i=(i+d+m.length)%m.length;draw()};let x;stage.onpointerdown=e=>x=e.clientX;stage.onpointerup=e=>{if(m.length>1&&Math.abs(e.clientX-x)>60)go(e.clientX<x?1:-1)};
+ stage.tabIndex=0;stage.onkeydown=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};draw();return stage}
+function tiles(filter){const box=el('div'),grid=el('div',{className:'tiles'}),bar=el('div',{className:'ctl',style:'margin-bottom:14px'});
+ const fill=f=>grid.replaceChildren(...projects.filter(p=>f==='All'||p[1]===f).map(([n,c,m,u])=>{const v=m[0].endsWith('mp4'),cover=m[0]==='sindhu1.jpg'?'sindhu3.jpg':m[0]==='rolex1.jpg'?'rolex3.jpg':m[0];
+  return el('button',{className:'tile',onclick:()=>openWin('p:'+n)},v?el('video',{src:'a/'+m[0],muted:true,loop:true,autoplay:!calm,playsInline:true,poster:'a/'+m[0].replace('mp4','jpg')}):el('img',{src:'a/'+cover,alt:''}),n)}));
+ if(!filter)['All','UI/UX','Motion','Posters','Magazine'].forEach(f=>bar.append(el('button',{className:'btn',textContent:f,onclick:()=>fill(f)})));fill(filter||'All');box.append(bar,grid);return box}
+const html=s=>el('div',{innerHTML:s});
+const apps={work:['All work','🗂️','#6a5cff','#2b2478',()=>tiles()],
+motion:['Motion','🎬','#ff6a8b','#8a1f57',()=>tiles('Motion')],
+posters:['Posters','🖼️','#ffb347','#c2432c',()=>tiles('Posters')],
+mags:['Magazine','📰','#3ccaa5','#14556a',()=>tiles('Magazine')],
+reuse:['Reuse Flex','♻️','#c9f560','#3f8a3a',()=>viewer('Reuse Flex',projects[0][2],projects[0][3])],
+book:['Book','📖','#5ab0ff','#27307a',()=>viewer('Long, Long Ago',seq('book',24))],
+offbeat:['Offbeat','<img src="a/dice.jpg" alt="">','#fff','#fff',()=>viewer('Offbeat',['dice.jpg','offbeat.jpg','bag1.jpg','bag2.jpg','bag3.jpg'])],
+art:['Digital Artist','🎨','#ff8a5c','#8a2f7a',()=>{const v=viewer('Digital art',seq('art',4));v.style.cssText='flex:1;min-height:0';return el('div',{style:'height:100%;display:flex;flex-direction:column'},el('p',{textContent:'I’m also a digital artist: character design and illustration.'}),v)}],
+about:['About Me','👋','#8e9bff','#4b3fa8',()=>html('<img class="me" src="a/me.webp" alt="Shubh Saxena"><p>I’m Shubh Saxena, an interaction designer from Delhi. I like blending creativity with function.</p><div class="card"><b>College</b><br>USDI, GGSIPU<br>B.Des Interaction Design, second year</div><div class="card"><b>Experience</b><br>Graphic design and video editing intern at Edfluence. <a href="https://317a7c10-37b5-4dbd-822d-f97e129b9293.filesusr.com/ugd/b08462_073dc24b565049c1bc3c9fbf313db59f.pdf" target="_blank" rel="noopener">View certificate</a></div><div class="card"><b>Tools</b><br>Figma, Illustrator, Photoshop, After Effects, Premiere Pro, CapCut, Canva, Alight Motion</div><div class="skills"><div class="card skill"><i aria-hidden="true">👍</i><b>Social media management</b><p>I am the social media head of video editing and design, and also the content writing head, of our official college page.</p></div><div class="card skill"><i aria-hidden="true">🤍</i><b>Content creation</b><p>I have edited and designed content for college clubs such as Virasat and Ameya.</p></div><div class="card skill"><i aria-hidden="true">💬</i><b>Influencer marketing</b><p>I am the co-founder of a laptop bag brand named Offbeat.</p></div><div class="card skill"><i aria-hidden="true">✈️</i><b>Social media advertising</b><p>I have participated in various events as host and anchor, while also managing my own laptop bag brand.</p><figure><img src="a/anchor.jpg" alt="hosting and anchoring"></figure></div><div class="card skill"><i aria-hidden="true">🏠</i><b>Resilient mindset</b><p>I will get the work done once it’s assigned to me. You would not have any complaints from me.</p></div><div class="card skill"><i aria-hidden="true">👤</i><b>Community management</b><p>I am very comfortable talking to people. I have volunteered at various events, most recently Anime India.</p><figure><img src="a/ids.jpg" alt="my event ID cards and lanyards"></figure></div></div>')],
+contact:['Contact','✉️','#5fe08a','#0f7a55',()=>html('<div class="card"><b>Email</b><br><a href="mailto:shubh27112006@gmail.com">shubh27112006@gmail.com</a></div><div class="card"><b>Phone</b><br><a href="tel:+919653512686">+91 96535 12686</a></div>')]};
+let z=10,n=0;const wins={};
+function openWin(id){$('.find').close();let w=wins[id];if(w){w.classList.remove('min');w.style.zIndex=++z;return}
+ const a=apps[id],pr=a?null:projects.find(p=>'p:'+p[0]===id),title=a?a[0]:pr[0];
+ w=wins[id]=el('section',{className:'win glass'});w.setAttribute('aria-label',title);
+ const off=(n++%5)*28;w.style.cssText=`left:${Math.max(8,innerWidth/2-390+off)}px;top:${44+off}px;z-index:${++z}`;
+ const close=()=>{w.remove();delete wins[id];mark()};
+ const dot=(c,l,f)=>{const b=el('button',{onclick:f,title:l});b.style.setProperty('--c',c);b.setAttribute('aria-label',l);return b};
+ const head=el('div',{className:'head'},dot('#ff5f57','Close',close),dot('#febc2e','Minimise',()=>w.classList.add('min')),dot('#28c840','Zoom',()=>w.classList.toggle('max')),el('span',{textContent:title}));
+ w.append(head,el('div',{className:'body'},a?a[4]():viewer(title,pr[2],pr[3])),el('button',{className:'home',onclick:close,ariaLabel:'Go home'}));
+ w.onpointerdown=()=>w.style.zIndex=++z;head.ondblclick=()=>w.classList.toggle('max');
+ head.onpointerdown=e=>{if(e.target.tagName==='BUTTON'||matchMedia('(max-width:760px),(max-height:500px)').matches)return;const dx=e.clientX-w.offsetLeft,dy=e.clientY-w.offsetTop;head.setPointerCapture(e.pointerId);head.onpointermove=m=>{w.style.left=m.clientX-dx+'px';w.style.top=Math.max(30,Math.min(innerHeight-60,m.clientY-dy))+'px'};head.onpointerup=()=>head.onpointermove=null};
+ document.body.append(w);mark()}
+const icon=id=>{const[t,g,c1,c2]=apps[id],b=el('button',{className:'app',innerHTML:`<span class="ic" style="--a:${c1};--b:${c2}">${g}</span><span>${t}</span>`,onclick:()=>openWin(id)});b.dataset.id=id;b.setAttribute('aria-label',t);return b};
+['reuse','motion','posters','mags','book','offbeat','art','about'].forEach(i=>$('.icons').append(icon(i)));
+['work','about','contact','book'].forEach(i=>$('.dock').append(icon(i)));
+const mark=()=>$$('.dock .app').forEach(b=>b.classList.toggle('on',!!wins[b.dataset.id]));
+$('.dock').onpointermove=e=>{if(matchMedia('(max-width:760px),(max-height:500px)').matches||calm)return;$$('.dock .ic').forEach(i=>{const r=i.getBoundingClientRect(),d=Math.abs(e.clientX-r.left-r.width/2);i.style.setProperty('--s',52+34*Math.max(0,1-d/130)+'px')})};
+$('.dock').onpointerleave=()=>$$('.dock .ic').forEach(i=>i.style.removeProperty('--s'));
+$$('[data-open]').forEach(b=>b.onclick=()=>openWin(b.dataset.open));
+$('#ccb').onclick=()=>$('.cc').hidden=!$('.cc').hidden;
+$('#theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+const lock=$('.lock'),unlock=()=>{if(lock.classList.contains('off'))return;lock.classList.add('off');setTimeout(()=>{lock.hidden=true;const t=el('button',{className:'toast glass',innerHTML:'<b>New from Shubh</b><br>Tap to open my designathon app, Reuse Flex.',onclick:()=>{openWin('reuse');t.remove()}});document.body.append(t);setTimeout(()=>t.remove(),7000)},600)};
+lock.onclick=unlock;let sy;lock.onpointerdown=e=>sy=e.clientY;lock.onpointerup=e=>{if(sy-e.clientY>50)unlock()};
+$('#lockb').onclick=()=>{$('.cc').hidden=true;lock.hidden=false;requestAnimationFrame(()=>lock.classList.remove('off'))};
+const tick=()=>{const d=new Date(),t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),day=d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});$('.bar time').textContent=day+'  '+t;$('.lock time').textContent=day;$('.lock strong').textContent=t.replace(/\s?[ap]m/i,'')};tick();setInterval(tick,10000);
+const find=$('.find'),q=find.querySelector('input'),list=find.querySelector('div');
+const search=()=>{const all=[...Object.keys(apps).map(k=>[apps[k][0],k]),...projects.slice(1).map(p=>[p[0],'p:'+p[0]])];list.replaceChildren(...all.filter(a=>a[0].toLowerCase().includes(q.value.toLowerCase())).slice(0,7).map(a=>el('button',{className:'row',textContent:a[0],onclick:()=>openWin(a[1])})))};
+const openFind=()=>{unlock();q.value='';search();find.showModal()};$('#search').onclick=openFind;q.oninput=search;q.onkeydown=e=>{if(e.key==='Enter')list.firstChild?.click()};find.onclick=e=>{if(e.target===find)find.close()};
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();openFind()}else if(e.key==='Escape'){const t=Object.values(wins).filter(w=>!w.classList.contains('min')).sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];t?.querySelector('.home').click()}});
+const cv=$('canvas'),gl=cv.getContext('webgl');
+if(gl){
+const fs=`precision mediump float;uniform vec2 r,m;uniform vec3 k,a,b;uniform float t;
+float h(vec2 p){
+ vec2 d=p-m;p+=d*exp(-dot(d,d)*7.)*.9;
+ float age=t-k.z,l=length(p-k.xy);
+ for(int i=1;i<4;i++){float f=float(i);p+=.55/f*sin(f*p.yx*1.8+t*.25+f);}
+ return sin(p.x*1.7)+sin(p.y*1.9+p.x)+.35*sin(l*24.-age*9.)*exp(-age*1.6-l*2.);
+}
+void main(){
+ vec2 p=(gl_FragCoord.xy*2.-r)/r.y;float v=h(p);
+ vec3 n=normalize(vec3(v-h(p+vec2(.01,0.)),v-h(p+vec2(0.,.01)),.025));
+ float light=dot(n,normalize(vec3(-.5,.6,.8)));
+ vec3 g=mix(a,b,smoothstep(-1.3,1.6,v));
+ g=mix(g,b.brg,smoothstep(-.4,1.4,p.x*.6+sin(p.y*1.5+t*.3))*.65);
+ vec3 c=g*(.72+.38*light);
+ vec3 H=normalize(vec3(-.35,.45,1.)),H2=normalize(vec3(.6,-.3,1.));
+ c+=pow(max(dot(n,H),0.),48.)*.75+pow(max(dot(n,H2),0.),18.)*.22*b;
+ gl_FragColor=vec4(c,1.);
+}`;
+const P=gl.createProgram();
+[[gl.VERTEX_SHADER,'attribute vec2 v;void main(){gl_Position=vec4(v,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]].forEach(([y,s])=>{const o=gl.createShader(y);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(P,o)});
+gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(P,n);
+const cols=[[[.12,.13,.4],[.4,.46,.86]],[[.38,.1,.18],[.9,.4,.28]],[[.05,.22,.24],[.28,.62,.5]]];
+let col=cols[0],m=[9,9],to=[9,9],k=[9,9,-20],now=0;
+const at=e=>{const q=cv.getBoundingClientRect();return[((e.clientX-q.left)*2-q.width)/q.height,(q.height-(e.clientY-q.top)*2)/q.height]};
+cv.onpointermove=e=>to=at(e);cv.onpointerleave=()=>to=[9,9];
+cv.onpointerdown=e=>{k=[...at(e),now];if(calm)draw(now*1000)};
+document.querySelectorAll('.dots button').forEach(b=>b.onclick=()=>{col=cols[b.dataset.c];if(calm)draw(0)});
+function draw(ms){
+ now=ms/1000;const w=cv.clientWidth*.75|0,H=cv.clientHeight*.75|0;
+ if(cv.width!==w||cv.height!==H){cv.width=w;cv.height=H;gl.viewport(0,0,w,H)}
+ m=m.map((v,i)=>v+(to[i]-v)*.08);
+ gl.uniform2f(U('r'),w,H);gl.uniform2f(U('m'),...m);gl.uniform3f(U('k'),...k);gl.uniform3f(U('a'),...col[0]);gl.uniform3f(U('b'),...col[1]);gl.uniform1f(U('t'),now);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(!calm&&scrollY<innerHeight*1.1)requestAnimationFrame(draw);else live=false;
+}
+let live=true;requestAnimationFrame(draw);
+addEventListener('scroll',()=>{if(!calm&&!live&&scrollY<innerHeight*1.1){live=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',()=>{if(calm)draw(0)});
+}
+</script></body></html>
